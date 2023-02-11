@@ -120,6 +120,46 @@ Since menus normally can't have slots added by external classes, the UB Inventor
 ***
 And.. that's it! You've done it! You've added an item that can be worn on the `BACK` slot that contains item capabilities, and 12 slots. Of course, we can expand this further. The rest of this page will detail how you can achieve some extra functionality from UB Items, and technical details. 
 
+# Extra Reading
+
+So... here is some extra information on how some functionality can be implemented. Obviously this is not every thing you can do with UB Inventory, the opportunities are pretty much endless.
+
+## Ticking Items
+
+If you'd like to make it so that your item does a certain action when equipped, such as giving the player potion effects, or perhaps the ability to fly, you can do it quite easily by just checking if the item is equipped on the player in a tick function. In this example, we'll be using the player tick event. The `UBInventoryItemStackHandler` provides a convenience method to check if a certain item exists in a certain `IUBInventoryHandler`, called `isItemEquipped`. The method provides static and non-static versions, we'll be casting the handler to a `UBInventoryItemStackHandler`, if you don't want to do that, you can instead use the static version and pass in your raw handler. With that being said, here's an example on how you can achieve our desired behavior:
+```JAVA
+    public void playerTick(TickEvent.PlayerTickEvent event){
+        if (!event.player.level.isClientSide){
+            player.getCapability(CapabilityUBInventory.UB_INVENTORY_CAPABILITY).ifPresent(handler -> {
+                if(handler instance of UBInventoryItemStackHandler stackHandler){
+                    if(stackHandler.isItemEquipped(MyItems.MyItem)){
+                        //DO STUFF
+                    }
+                }
+            });
+        }
+    }
+```
+
+## Slot Indexes
+
+Here is a list of the slot indexes that are present inside the UB Inventory.  
+
+`externalSlots` refers to the slots that are added by equipped items.  
+
+The index ranges are provided in format `[INCLUSIVE - EXCLUDED]`.
+
+***
+
+* `0 - 36` - `Vanilla Inventory`
+* `36 - 40` - `Armor Slots`
+* `40 - 42` - `Slots added by Unordinary Basics`
+* `42 - 42 + externalSlots` - `Slots added by UB Items`
+* `42 + externalSlots - 43 + externalSlots` - `Offhand Slot`
+* `43 + externalSlots - 48 + externalSlots` - `Crafting and Result Slots` 
+
+
+
 
 
 
