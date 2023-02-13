@@ -141,6 +141,14 @@ If you'd like to make it so that your item does a certain action when equipped, 
     }
 ```
 
+## Getting Vanilla Items to Work With UB Slots
+
+You may have noticed that the only way of making an Item compatible looks to be with the `IUBInventoryItem`, however, if desired, you can make any items that you aren't creating yourself (e.g. vanilla items) to work with UB Slots as well. In order to do this, you'll have to add the items to one of two item tags provided by Unordinary Basics to make items compatible with UB Slots. These two tags are `#unordinary_basics:ub_slot_back` and `#unordinary_basics:ub_slot_waist`, for the back UB Slot and waist UB Slot respectively. Adding items to these tags won't add any options to add functionality to them, you'll have to implement that yourself. <br>
+
+**WARNING REGARDING THESE TAGS**  
+* You should **NOT** add any items that already implement the `IUBInventoryItem` interface to either of these tags.  
+* You should only add an item to **ONE** of these tags.
+
 ## Slot Indexes
 
 Here is a list of the slot indexes that are present inside the UB Inventory.  
