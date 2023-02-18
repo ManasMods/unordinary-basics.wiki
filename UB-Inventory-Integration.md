@@ -153,11 +153,15 @@ You may have noticed that the only way of making an Item compatible looks to be 
 
 ***
 
+## Syncing with the Client  
+
+Data regarding the UB Inventory is not synced to client directly, which means you can't call `#getCapability` on a player on the client side. Instead, Unordinary Basics provides a class that is automatically synced with the client. To grab an instance of the `IUBInventoryHandler` that is synced correctly, simply call `ClientUBInventoryData#getHandler`. Writing to the instance provided by this class won't actually affect the handler bound to the player, all changes to data regarding the UB Inventory should be done on the server side.
+
 ## Slot Indexes
 
 Here is a list of the slot indexes that are present inside the UB Inventory.  
 
-`externalSlots` refers to the slots that are added by equipped items.  
+`externalSlots` refers to the amount of slots that are added by equipped items.  
 
 The index ranges are provided in format `[INCLUSIVE - EXCLUDED]`.
 
